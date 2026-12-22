@@ -65,19 +65,14 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Framed Photo Slot (Will receive curated Hero plate) */}
+          {/* Framed Hero Photo */}
           <div className="lg:col-span-5">
-            <div className="aspect-[4/3] bg-concrete border border-aluminium rounded-md flex flex-col items-center justify-center p-6 text-center">
-              <p className="text-xs uppercase tracking-widest text-slate-500 mb-2">
-                Featured Installation Plate
-              </p>
-              <p className="text-sm text-slate-600 max-w-xs">
-                Drop your selected hero project photo into{" "}
-                <code className="text-xs bg-surface px-1.5 py-0.5 border border-aluminium rounded-sm">
-                  public/images/projects/
-                </code>{" "}
-                to display here.
-              </p>
+            <div className="aspect-[4/3] bg-concrete border border-aluminium rounded-md overflow-hidden">
+              <img
+                src="/images/projects/abacha-estate-ikoyi-duplex-facade.jpg"
+                alt="Completed architectural aluminium and glazing facade at Abacha Estate, Ikoyi"
+                className="h-full w-full object-cover"
+              />
             </div>
           </div>
         </div>
