@@ -16,7 +16,11 @@ export const PROJECT_STORIES = [
     alt: "Modern white residential villa with frameless glass balustrades and dark aluminium glazing",
     summary:
       "Clean architectural glazing, timber-toned cladding accents, and tempered glass balustrades finished for a contemporary Lagos residence.",
-    scope: ["Sliding & fixed aluminium frames", "Tempered glass balustrades", "Weather-sealed entry glazing"],
+    scope: [
+      "Sliding & fixed aluminium frames",
+      "Tempered glass balustrades",
+      "Weather-sealed entry glazing",
+    ],
   },
   {
     slug: "abacha-estate-ikoyi-duplex",
@@ -28,7 +32,11 @@ export const PROJECT_STORIES = [
     alt: "Two-storey duplex in Abacha Estate Ikoyi with white-framed windows and stone cladding",
     summary:
       "Precision-fitted white aluminium casement windows and arched facade openings engineered for natural light and durability.",
-    scope: ["Casement window fabrication", "Arch trim alignment", "Perimeter sealing"],
+    scope: [
+      "Casement window fabrication",
+      "Arch trim alignment",
+      "Perimeter sealing",
+    ],
   },
   {
     slug: "terrace-duplex-row-estate",
@@ -52,7 +60,11 @@ export const PROJECT_STORIES = [
     alt: "Multi-level building facade with glass balcony balustrades and stone cladding",
     summary:
       "Stacked glass guardrails and framed window bays aligned across a high-visibility elevation.",
-    scope: ["Glass balustrades", "Curtain & casement trim", "Anchor detailing"],
+    scope: [
+      "Glass balustrades",
+      "Curtain & casement trim",
+      "Anchor detailing",
+    ],
   },
   {
     slug: "sangotedo-residential-facade",
@@ -64,7 +76,11 @@ export const PROJECT_STORIES = [
     alt: "Two-storey Sangotedo residence with multi-pane white aluminium windows",
     summary:
       "Grid-mullion casement systems and stone-columned porch openings tailored for cross-ventilation along the Lekki corridor.",
-    scope: ["Mullion casement windows", "Ventilation fanlights", "Handover finishing"],
+    scope: [
+      "Mullion casement windows",
+      "Ventilation fanlights",
+      "Handover finishing",
+    ],
   },
   {
     slug: "mini-estate-twin-duplexes",
@@ -76,7 +92,11 @@ export const PROJECT_STORIES = [
     alt: "Twin duplexes in a paved Lagos mini-estate with dark pitched roofs",
     summary:
       "Coordinated casement and fixed-pane installations across paired residential blocks.",
-    scope: ["Twin-block glazing", "Security bar integration", "Threshold weatherproofing"],
+    scope: [
+      "Twin-block glazing",
+      "Security bar integration",
+      "Threshold weatherproofing",
+    ],
   },
   {
     slug: "bungalow-poolside-fenestration",
@@ -88,7 +108,11 @@ export const PROJECT_STORIES = [
     alt: "Single-storey residence beside a swimming pool with white mullion windows",
     summary:
       "Moisture-resistant white aluminium casements and security openings paired with a resort-style pool deck.",
-    scope: ["Mullion casements", "Corrosion-resistant hardware", "Perimeter sealing"],
+    scope: [
+      "Mullion casements",
+      "Corrosion-resistant hardware",
+      "Perimeter sealing",
+    ],
   },
   {
     slug: "hip-roof-solar-residence",
@@ -136,7 +160,11 @@ export const PROJECT_STORIES = [
     alt: "Multi-storey commercial building with vertical blue-tinted curtain wall",
     summary:
       "Full-height vertical curtain walling paired with stone piers and commercial window bays.",
-    scope: ["Vertical curtain wall", "Tinted solar glass", "Commercial casements"],
+    scope: [
+      "Vertical curtain wall",
+      "Tinted solar glass",
+      "Commercial casements",
+    ],
   },
   {
     slug: "grandeur-plaza-commercial-frontage",
@@ -144,11 +172,16 @@ export const PROJECT_STORIES = [
     section: "commercial-facades",
     category: "Commercial",
     location: "Lagos, Nigeria",
-    image: "/images/projects/grandeur-plaza-street-context-archive.jpg",
+    // Confirm the exact full filename from disk-images.txt (truncated in Explorer as lagos-grandeur-plaza-archive-01-facad...)
+    image: "/images/projects/lagos-grandeur-plaza-archive-01-facade.jpg",
     alt: "Three-storey commercial plaza with ground-floor storefronts and glass balustrades",
     summary:
       "Ground-floor retail glazing, entrance doors, and upper-level glass balustrades across a multi-tenant plaza.",
-    scope: ["Storefront glazing", "Commercial swing doors", "Balustrade runs"],
+    scope: [
+      "Storefront glazing",
+      "Commercial swing doors",
+      "Balustrade runs",
+    ],
   },
   {
     slug: "mushin-commercial-storefront",
@@ -160,7 +193,11 @@ export const PROJECT_STORIES = [
     alt: "Commercial building facade in Mushin with wide lower glazing and upper windows",
     summary:
       "Wide-span commercial glazing bays and framed upper windows built for high-traffic retail corridors.",
-    scope: ["Wide-span storefronts", "Security grille integration", "Frame anchoring"],
+    scope: [
+      "Wide-span storefronts",
+      "Security grille integration",
+      "Frame anchoring",
+    ],
   },
   {
     slug: "commercial-solar-facade",
@@ -168,11 +205,16 @@ export const PROJECT_STORIES = [
     section: "commercial-facades",
     category: "Commercial",
     location: "Lagos, Nigeria",
-    image: "/images/projects/lagos-commercial-solar-facade-2026-01-front.jpg",
+    image:
+      "/images/projects/lagos-commercial-solar-facade-2026-01-front.jpg",
     alt: "Commercial building elevation with solar panels and aluminium openings",
     summary:
       "Low-profile commercial envelope coordinated around rooftop solar infrastructure.",
-    scope: ["Commercial fenestration", "Perimeter flashing", "Site coordination"],
+    scope: [
+      "Commercial fenestration",
+      "Perimeter flashing",
+      "Site coordination",
+    ],
   },
   {
     slug: "commercial-block-elevation",
@@ -196,7 +238,11 @@ export const PROJECT_STORIES = [
     alt: "Long office corridor with framed frosted-band glass partitions",
     summary:
       "Modular aluminium-framed partitions with privacy banding that divide suites while keeping daylight.",
-    scope: ["Demountable partitions", "Frosted privacy bands", "Flush doors"],
+    scope: [
+      "Demountable partitions",
+      "Frosted privacy bands",
+      "Flush doors",
+    ],
   },
   {
     slug: "oshodi-romics-partition-suite",
@@ -204,7 +250,8 @@ export const PROJECT_STORIES = [
     section: "services-partitioning",
     category: "Interior Fit-Out",
     location: "Oshodi, Lagos",
-    image: "/images/projects/oshodi-romics-office-partition-26-03-front.jpg",
+    image:
+      "/images/projects/oshodi-romics-office-partition-2026-03-front.jpg",
     alt: "Office partition frontage installed for Romics in Oshodi",
     summary:
       "Full-height glazed partition frontage and door framing tailored for administrative offices.",
@@ -220,15 +267,19 @@ export const PROJECT_STORIES = [
     alt: "Row of heavy-duty grey metal office shelving units in Ilupeju",
     summary:
       "High-density archive and inventory shelving installed for organized operations at the Ilupeju hub.",
-    scope: ["Structural shelving bays", "Aisle layout", "Cabinetry integration"],
+    scope: [
+      "Structural shelving bays",
+      "Aisle layout",
+      "Cabinetry integration",
+    ],
   },
 ];
 
 export const PARTITION_GALLERY = [
-  "/images/projects/oshodi-romics-office-partition-26-01-blinds.jpg",
-  "/images/projects/oshodi-romics-office-partition-26-02-corridor.jpg",
-  "/images/projects/oshodi-romics-office-partition-26-03-front.jpg",
-  "/images/projects/oshodi-romics-office-partition-26-04-door.jpg",
+  "/images/projects/oshodi-romics-office-partition-2026-01-blinds.jpg",
+  "/images/projects/oshodi-romics-office-partition-2026-02-corridor.jpg",
+  "/images/projects/oshodi-romics-office-partition-2026-03-front.jpg",
+  "/images/projects/oshodi-romics-office-partition-2026-04-door.jpg",
 ];
 
 export const getProjectsBySection = (section) =>
