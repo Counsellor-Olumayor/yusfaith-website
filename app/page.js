@@ -1,33 +1,36 @@
 import Link from "next/link";
+import { ArrowRight, Building2, FileCheck2, ShieldCheck } from "lucide-react";
+import { COMPANY_PROFILE, SYSTEMS_CATALOG } from "@/.github/data/projects";
+import ClientLogoWall from "@/components/ClientLogoWall";
 
-const coreSystems = [
+const partnerPillars = [
   {
-    code: "SYS-01",
-    title: "Curtain Walls & Structural Glazing",
+    icon: Building2,
+    title: "Subcontractor & BOQ Execution",
     detail:
-      "Commercial facade engineering, thermal-resistant frames, and weather-sealed glass envelopes built for Nigerian wind loads.",
+      "Site-verified measurements, shop drawings, and phased deliveries aligned with main contractor schedules.",
   },
   {
-    code: "SYS-02",
-    title: "Casement & Sliding Window Systems",
+    icon: FileCheck2,
+    title: "Multi-System Envelope Scope",
     detail:
-      "Heavy-gauge powder-coated aluminium profiles with precision mitre joints, EPDM gaskets, and smooth multi-point locking hardware.",
+      "Windows, curtain walls, frameless glass doors, partitions, custom blinds, burglary proof, and roofing under one desk.",
   },
   {
-    code: "SYS-03",
-    title: "Office Partitions & Frameless Doors",
+    icon: ShieldCheck,
+    title: "Regional & Nationwide Mobilization",
     detail:
-      "Acoustic-grade tempered glass partitions, swing/sliding doors, and clean corporate interiors tailored to floor layouts.",
-  },
-  {
-    code: "SYS-04",
-    title: "Balustrades & Shower Enclosures",
-    detail:
-      "Custom stainless-and-glass handrails alongside toughened frameless shower cubicles fabricated to exact site dimensions.",
+      "Coordinated from Ilupeju, Lagos across Ogun, Oyo, Osun, Kogi (Lokoja), and priority corridors nationwide.",
   },
 ];
 
 export default function HomePage() {
+  const { priorityWhatsApp, secondaryLines } = COMPANY_PROFILE.contacts;
+  const primaryCallLine = secondaryLines[0];
+  const heroWaHref = `${priorityWhatsApp.href}?text=${encodeURIComponent(
+    "Hello Yusfaith Aluminium, I would like to schedule a site measurement."
+  )}`;
+
   return (
     <div>
       {/* Asymmetric Editorial Hero */}
@@ -43,18 +46,17 @@ export default function HomePage() {
             </h1>
             <p className="text-base md:text-lg text-slate-600 leading-relaxed max-w-2xl mb-8">
               From Ilupeju, Lagos to commercial and residential sites across
-              Ogun, Oyo, Lokoja, and nationwide—we deliver accurate site
-              measurement, heavy-gauge profiles, and neat finishing.
+              Ogun, Oyo, Osun, Lokoja, and nationwide — we deliver accurate
+              site measurement, heavy-gauge profiles, and neat finishing.
             </p>
-
             <div className="flex flex-wrap gap-3">
               <a
-                href="https://wa.me/2348168214995?text=Hello%20Yusfaith%20Aluminium%2C%20I%20would%20like%20to%20schedule%20a%20site%20measurement."
+                href={heroWaHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-6 py-3 bg-steel-accent text-white text-sm font-semibold rounded-sm hover:bg-steel-hover transition-colors"
               >
-                WhatsApp Project Desk
+                WhatsApp Project Desk ({priorityWhatsApp.display})
               </a>
               <Link
                 href="/services"
@@ -64,7 +66,6 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-
           {/* Framed Hero Photo */}
           <div className="lg:col-span-5">
             <div className="aspect-[4/3] bg-concrete border border-aluminium rounded-md overflow-hidden">
@@ -81,42 +82,56 @@ export default function HomePage() {
       {/* Hairline-Ruled Specification Strip */}
       <section className="bg-concrete border-b border-aluminium">
         <div className="max-w-7xl mx-auto px-6 py-6 grid grid-cols-2 lg:grid-cols-4 gap-6 divide-y sm:divide-y-0 sm:divide-x divide-aluminium">
-          <div className="pt-2 sm:pt-0 sm:pr-4">
-            <p className="text-[11px] uppercase tracking-wider text-slate-500 mb-1">
-              Registration
+          {COMPANY_PROFILE.metrics.map((metric, idx) => (
+            <div
+              key={metric.label}
+              className={idx === 0 ? "pt-2 sm:pt-0 sm:pr-4" : "pt-4 sm:pt-0 sm:px-6"}
+            >
+              <p className="text-[11px] uppercase tracking-wider text-slate-500 mb-1">
+                {metric.label}
+              </p>
+              <p className="text-sm font-semibold text-slate-ink tabular-nums">
+                {metric.value}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* B2B Partner Framing */}
+      <section className="bg-surface py-14 border-b border-aluminium">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="mb-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-steel-accent mb-2">
+              B2B Subcontracting & Co-Contracting
             </p>
-            <p className="text-sm font-semibold text-slate-ink tabular-nums">
-              RC: 890749
-            </p>
+            <h2 className="text-2xl font-bold tracking-tight text-slate-ink">
+              Built for architects, main contractors, and developers
+            </h2>
           </div>
-          <div className="pt-4 sm:pt-0 sm:px-6">
-            <p className="text-[11px] uppercase tracking-wider text-slate-500 mb-1">
-              Project Coverage
-            </p>
-            <p className="text-sm font-semibold text-slate-ink">
-              Lagos, Ogun, Oyo, Lokoja & Nationwide
-            </p>
-          </div>
-          <div className="pt-4 sm:pt-0 sm:px-6">
-            <p className="text-[11px] uppercase tracking-wider text-slate-500 mb-1">
-              Head Office
-            </p>
-            <p className="text-sm font-semibold text-slate-ink">
-              10, Coker Road, Ilupeju
-            </p>
-          </div>
-          <div className="pt-4 sm:pt-0 sm:pl-6">
-            <p className="text-[11px] uppercase tracking-wider text-slate-500 mb-1">
-              Direct Line
-            </p>
-            <p className="text-sm font-semibold text-slate-ink tabular-nums">
-              0803 391 6991
-            </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {partnerPillars.map((pillar) => {
+              const Icon = pillar.icon;
+              return (
+                <div
+                  key={pillar.title}
+                  className="border border-aluminium bg-alabaster rounded-sm p-5"
+                >
+                  <Icon className="h-5 w-5 text-steel-accent mb-3" />
+                  <h3 className="text-base font-semibold text-slate-ink mb-2">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    {pillar.detail}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Core Systems (Editorial Ledger Layout, Not Icon Cards) */}
+      {/* Core Systems (Editorial Ledger Layout) */}
       <section className="bg-alabaster py-20 border-b border-aluminium">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
@@ -130,14 +145,14 @@ export default function HomePage() {
             </div>
             <Link
               href="/services"
-              className="text-sm font-semibold text-steel-accent hover:underline underline-offset-4"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-steel-accent hover:underline underline-offset-4"
             >
-              Explore full specifications →
+              <span>Explore full specifications</span>
+              <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-
           <div className="border-t border-aluminium">
-            {coreSystems.map((item) => (
+            {SYSTEMS_CATALOG.map((item) => (
               <div
                 key={item.code}
                 className="py-7 border-b border-aluminium grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline"
@@ -146,10 +161,10 @@ export default function HomePage() {
                   {item.code}
                 </span>
                 <h3 className="md:col-span-4 text-lg font-semibold text-slate-ink">
-                  {item.title}
+                  {item.name}
                 </h3>
                 <p className="md:col-span-6 text-sm text-slate-600 leading-relaxed">
-                  {item.detail}
+                  {item.spec}
                 </p>
               </div>
             ))}
@@ -157,24 +172,47 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Client Sectors Proof Wall */}
+      <section className="bg-surface py-16 border-b border-aluminium">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-steel-accent mb-2">
+                Track Record & Sectors
+              </p>
+              <h2 className="text-2xl font-bold tracking-tight text-slate-ink">
+                Institutional, industrial, and corporate clients
+              </h2>
+            </div>
+            <Link
+              href="/about"
+              className="text-sm font-semibold text-steel-accent hover:underline underline-offset-4"
+            >
+              Credentials & CSR
+            </Link>
+          </div>
+          <ClientLogoWall />
+        </div>
+      </section>
+
       {/* Bottom Technical CTA Strip */}
-      <section className="bg-surface py-16">
+      <section className="bg-alabaster py-16">
         <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
             <h2 className="text-2xl font-bold text-slate-ink mb-2">
               Need a site measurement or bill of quantities?
             </h2>
             <p className="text-sm text-slate-600">
-              Send your architectural drawings or dimensions to our project desk
-              for a direct fabrication estimate.
+              Send your architectural drawings or BOQ to our Ilupeju desk for a
+              direct fabrication or co-contracting estimate.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
             <a
-              href="tel:+2348168214995"
-              className="px-5 py-2.5 border border-aluminium text-slate-ink text-sm font-semibold rounded-sm hover:border-slate-400 transition-colors tabular-nums"
+              href={primaryCallLine.telHref}
+              className="px-5 py-2.5 border border-aluminium bg-surface text-slate-ink text-sm font-semibold rounded-sm hover:border-slate-400 transition-colors tabular-nums"
             >
-              Call 0803 391 6991
+              Call {primaryCallLine.display}
             </a>
             <Link
               href="/contact"

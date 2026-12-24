@@ -1,6 +1,7 @@
 import { Plus_Jakarta_Sans } from "next/font/google";
 import Link from "next/link";
-import BrandMark from "../components/BrandMark";
+import BrandMark from "@/components/BrandMark";
+import { COMPANY_PROFILE } from "@/.github/data/projects";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -10,25 +11,69 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata = {
-  title: "Yusfaith Aluminium & Company Nigeria Limited",
+  metadataBase: new URL(COMPANY_PROFILE.website),
+  title: {
+    default: `${COMPANY_PROFILE.name} | Architectural Aluminium & Glazing`,
+    template: `%s | ${COMPANY_PROFILE.shortName}`,
+  },
   description:
-    "Architectural aluminium, structural glazing, and building finishing contractor based in Ilupeju, Lagos. Serving Lagos, Ogun, Oyo, Lokoja, and nationwide.",
+    "Architectural aluminium fabrication, structural glazing, uPVC windows, office partitions, custom blinds, burglary proof works, and B2B co-contracting based in Ilupeju, Lagos.",
+  openGraph: {
+    title: COMPANY_PROFILE.name,
+    description:
+      "25+ years delivering architectural aluminium, glazing, partitions, blinds, and building finishing systems across Lagos, Ogun, Oyo, Osun, Lokoja, and nationwide.",
+    url: COMPANY_PROFILE.website,
+    siteName: COMPANY_PROFILE.shortName,
+    locale: "en_NG",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }) {
+  const { priorityWhatsApp, secondaryLines, email } = COMPANY_PROFILE.contacts;
+  const waQuoteHref = `${priorityWhatsApp.href}?text=${encodeURIComponent(
+    "Hello Yusfaith Aluminium, I would like to request a quote or site measurement."
+  )}`;
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    name: COMPANY_PROFILE.name,
+    legalName: COMPANY_PROFILE.name,
+    identifier: COMPANY_PROFILE.rcNumber,
+    url: COMPANY_PROFILE.website,
+    telephone: priorityWhatsApp.e164,
+    email,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: COMPANY_PROFILE.address.street,
+      addressLocality: COMPANY_PROFILE.address.area,
+      addressRegion: COMPANY_PROFILE.address.state,
+      addressCountry: "NG",
+    },
+    areaServed: [
+      ...COMPANY_PROFILE.locations.lagos,
+      ...COMPANY_PROFILE.locations.regional,
+    ],
+  };
+
   return (
     <html lang="en" className={plusJakarta.variable}>
       <body
         suppressHydrationWarning
         className="font-sans bg-alabaster text-slate-ink antialiased min-h-screen flex flex-col"
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+
         {/* Header / Navigation */}
         <header className="sticky top-0 z-50 bg-surface/95 backdrop-blur border-b border-aluminium">
           <div className="max-w-7xl mx-auto px-6 h-18 flex items-center justify-between">
             <Link href="/">
               <BrandMark variant="light" />
             </Link>
-
             <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-700">
               <Link href="/" className="hover:text-steel-accent transition-colors">
                 Home
@@ -43,9 +88,8 @@ export default function RootLayout({ children }) {
                 Contact
               </Link>
             </nav>
-
             <a
-              href="https://wa.me/2348168214995?text=Hello%20Yusfaith%20Aluminium%2C%20I%20would%20like%20to%20request%20a%20quote%20or%20site%20measurement."
+              href={waQuoteHref}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center px-4 py-2 text-xs font-semibold uppercase tracking-wider bg-steel-accent text-white rounded-sm hover:bg-steel-hover transition-colors"
@@ -68,39 +112,54 @@ export default function RootLayout({ children }) {
               <p className="text-sm leading-relaxed text-slate-300">
                 Architectural aluminium fabrication, structural glazing, and
                 building finishing systems engineered for durability across
-                Lagos, Ogun, Oyo, Lokoja, and nationwide.
+                Lagos, Ogun, Oyo, Osun, Lokoja, and nationwide.
               </p>
             </div>
-
             <div>
               <p className="text-xs font-semibold text-white uppercase tracking-wider mb-3">
                 Head Office
               </p>
               <p className="text-sm leading-relaxed text-slate-300 mb-4">
-                10, Coker Road, 3rd Floor by Traffic Light,
+                {COMPANY_PROFILE.address.street},
                 <br />
-                Ilupeju, Lagos, Nigeria.
+                {COMPANY_PROFILE.address.area}, {COMPANY_PROFILE.address.state},{" "}
+                {COMPANY_PROFILE.address.country}.
               </p>
               <p className="text-xs font-semibold text-white uppercase tracking-wider mb-2">
                 Direct Desk
               </p>
-              <p className="text-sm tabular-nums text-slate-300">
-                0816 821 4995 (Primary WhatsApp)
-                <br />
-                0803 391 6991 (WhatsApp & Calls)
-                <br />
-                0802 367 1939
-                <br />
-                <a
-                  href="mailto:yusfaithaluminiumltd@gmail.com"
-                  className="hover:text-white underline underline-offset-4"
-                >
-                  yusfaithaluminiumltd@gmail.com
-                </a>
-              </p>
-
+              <div className="space-y-1 text-sm tabular-nums text-slate-300">
+                <p>
+                  <a
+                    href={priorityWhatsApp.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-white underline underline-offset-4"
+                  >
+                    {priorityWhatsApp.display}
+                  </a>{" "}
+                  <span className="text-xs text-slate-400">
+                    ({priorityWhatsApp.label})
+                  </span>
+                </p>
+                {secondaryLines.map((line) => (
+                  <p key={line.e164}>
+                    <a href={line.telHref} className="hover:text-white">
+                      {line.display}
+                    </a>{" "}
+                    <span className="text-xs text-slate-400">({line.label})</span>
+                  </p>
+                ))}
+                <p className="pt-1">
+                  <a
+                    href={`mailto:${email}`}
+                    className="hover:text-white underline underline-offset-4"
+                  >
+                    {email}
+                  </a>
+                </p>
+              </div>
             </div>
-
             <div>
               <p className="text-xs font-semibold text-white uppercase tracking-wider mb-3">
                 Navigation
@@ -129,11 +188,10 @@ export default function RootLayout({ children }) {
               </ul>
             </div>
           </div>
-
           <div className="border-t border-slate-800/80">
             <div className="max-w-7xl mx-auto px-6 py-4 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-2">
               <span className="tabular-nums">
-                © 2026 Yusfaith Aluminium & Company Nigeria Limited (RC: 890749).
+                © 2026 {COMPANY_PROFILE.name} ({COMPANY_PROFILE.rcNumber}).
               </span>
               <span>yusfaithaluminium.com.ng</span>
             </div>

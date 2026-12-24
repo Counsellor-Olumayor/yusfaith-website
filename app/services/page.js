@@ -1,40 +1,12 @@
 import Link from "next/link";
-import { PROJECT_STORIES } from "../../.github/data/projects";
-
-const serviceSystems = [
-  {
-    code: "SYS-01",
-    name: "Curtain Walls & Structural Glazing",
-    spec: "Commercial facades, spider glazing, stick/unitized curtain wall systems",
-    idealFor: "Office complexes, banks, plazas, showrooms",
-  },
-  {
-    code: "SYS-02",
-    name: "Casement & Sliding Windows",
-    spec: "Heavy-gauge powder-coated aluminium, tinted/reflective/clear glass",
-    idealFor: "Residential estates, apartments, schools, hospitals",
-  },
-  {
-    code: "SYS-03",
-    name: "Office Partitions & Frameless Doors",
-    spec: "Tempered glass partitions, acoustic framing, floor-spring swing doors",
-    idealFor: "Corporate offices, clinics, boardrooms, retail spaces",
-  },
-  {
-    code: "SYS-04",
-    name: "Glass Balustrades & Handrails",
-    spec: "Toughened laminated glass paired with stainless steel or aluminium rails",
-    idealFor: "Staircases, balconies, mezzanines, terraces",
-  },
-  {
-    code: "SYS-05",
-    name: "Shower Enclosures & Cubicles",
-    spec: "Custom-measured toughened glass enclosures with water-tight seals",
-    idealFor: "Hotels, modern residences, executive bathrooms",
-  },
-];
+import {
+  PARTITION_GALLERY,
+  PROJECT_STORIES,
+  SYSTEMS_CATALOG,
+} from "@/.github/data/projects";
 
 const stories = Array.isArray(PROJECT_STORIES) ? PROJECT_STORIES : [];
+const partitionPlates = Array.isArray(PARTITION_GALLERY) ? PARTITION_GALLERY : [];
 
 export default function ServicesPage() {
   return (
@@ -49,38 +21,51 @@ export default function ServicesPage() {
             Architectural systems engineered for durability and clean lines.
           </h1>
           <p className="text-base text-slate-600 max-w-2xl leading-relaxed">
-            Core fabrication specifications and verified site installations
-            delivered by Yusfaith Aluminium across Lagos, Ogun, Oyo, Lokoja, and
-            nationwide.
+            Core fabrication specifications, B2B co-contracting scopes, and
+            verified site installations delivered by Yusfaith Aluminium across
+            Lagos, Ogun, Oyo, Osun, Lokoja, and nationwide.
           </p>
         </div>
       </section>
 
-      {/* Services Specification Table */}
+      {/* Services Specification Ledger */}
       <section className="bg-alabaster py-16 border-b border-aluminium">
         <div className="max-w-7xl mx-auto px-6">
           <h2 className="text-xl font-bold text-slate-ink mb-6">
-            System Specifications
+            System Specifications (SYS-01 to SYS-05)
           </h2>
-
           <div className="border-t border-aluminium">
-            {serviceSystems.map((sys) => (
+            {SYSTEMS_CATALOG.map((sys) => (
               <div
                 key={sys.code}
-                className="py-6 border-b border-aluminium grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline"
+                className="py-6 border-b border-aluminium grid grid-cols-1 md:grid-cols-12 gap-4 items-start"
               >
-                <span className="md:col-span-2 text-xs font-semibold text-slate-500 tabular-nums">
+                <span className="md:col-span-2 text-xs font-semibold text-slate-500 tabular-nums pt-0.5">
                   {sys.code}
                 </span>
-                <h3 className="md:col-span-4 text-base font-semibold text-slate-ink">
-                  {sys.name}
-                </h3>
-                <p className="md:col-span-3 text-sm text-slate-600">
-                  {sys.spec}
-                </p>
-                <p className="md:col-span-3 text-xs text-slate-500 md:text-right">
-                  {sys.idealFor}
-                </p>
+                <div className="md:col-span-4">
+                  <h3 className="text-base font-semibold text-slate-ink mb-1">
+                    {sys.name}
+                  </h3>
+                  <p className="text-xs text-slate-500">{sys.idealFor}</p>
+                </div>
+                <div className="md:col-span-6 space-y-2.5">
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    {sys.spec}
+                  </p>
+                  {Array.isArray(sys.items) && sys.items.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5">
+                      {sys.items.map((item) => (
+                        <span
+                          key={item}
+                          className="text-[11px] px-2 py-0.5 bg-surface border border-aluminium rounded-sm text-slate-700"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
             ))}
           </div>
@@ -106,18 +91,21 @@ export default function ServicesPage() {
               </code>
             </p>
           </div>
-
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {stories.map((project, idx) => (
               <article
-                key={project.id || project.image || idx}
+                key={project.slug || project.image || idx}
                 className="border border-aluminium rounded-md overflow-hidden bg-alabaster flex flex-col"
               >
                 <div className="aspect-[4/3] bg-concrete overflow-hidden">
                   {project.image ? (
                     <img
                       src={project.image}
-                      alt={project.alt || project.title || "Yusfaith Aluminium project"}
+                      alt={
+                        project.alt ||
+                        project.title ||
+                        "Yusfaith Aluminium project"
+                      }
                       className="h-full w-full object-cover"
                       loading="lazy"
                     />
@@ -129,26 +117,29 @@ export default function ServicesPage() {
                     </div>
                   )}
                 </div>
-
                 <div className="p-4 border-t border-aluminium flex-1 flex flex-col justify-between gap-3">
                   <div>
                     <div className="flex items-baseline justify-between gap-2 mb-1">
                       <h3 className="text-sm font-semibold text-slate-ink">
                         {project.title || "Architectural Installation"}
                       </h3>
-                      {project.location && (
-                        <span className="text-xs text-slate-500 shrink-0">
-                          {project.location}
+                      {project.systemCode && (
+                        <span className="text-[11px] font-semibold text-steel-accent shrink-0 tabular-nums">
+                          {project.systemCode}
                         </span>
                       )}
                     </div>
+                    {project.location && (
+                      <p className="text-xs text-slate-500 mb-1.5">
+                        {project.location}
+                      </p>
+                    )}
                     {project.summary && (
                       <p className="text-xs text-slate-600 leading-relaxed">
                         {project.summary}
                       </p>
                     )}
                   </div>
-
                   {Array.isArray(project.scope) && project.scope.length > 0 && (
                     <div className="flex flex-wrap gap-1.5 pt-1">
                       {project.scope.map((tag) => (
@@ -168,12 +159,41 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      {/* Partition & Blinds Detail Strip */}
+      {partitionPlates.length > 0 && (
+        <section className="bg-alabaster py-14 border-b border-aluminium">
+          <div className="max-w-7xl mx-auto px-6">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-steel-accent mb-2">
+              Partition & Fit-Out Angles
+            </p>
+            <h2 className="text-xl font-bold text-slate-ink mb-6">
+              Multi-Angle Reference Plates
+            </h2>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              {partitionPlates.map((src, idx) => (
+                <div
+                  key={src}
+                  className="aspect-[4/3] bg-concrete border border-aluminium rounded-sm overflow-hidden"
+                >
+                  <img
+                    src={src}
+                    alt={`Partition and blinds installation angle ${idx + 1}`}
+                    className="h-full w-full object-cover"
+                    loading="lazy"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* CTA */}
-      <section className="bg-alabaster py-14">
+      <section className="bg-surface py-14">
         <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <p className="text-sm text-slate-700 font-medium">
-            Have architectural drawings or a bill of quantities ready for
-            pricing?
+            Have architectural drawings, blinds schedules, or a bill of
+            quantities ready for pricing?
           </p>
           <Link
             href="/contact"

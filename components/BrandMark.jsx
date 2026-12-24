@@ -7,7 +7,7 @@ export default function BrandMark({ variant = "light", showSubtext = true }) {
   const subColor = isDark ? "text-slate-400" : "text-slate-600";
 
   return (
-    <span className="inline-flex items-center gap-3.5 select-none">
+    <span className="group inline-flex items-center gap-3.5 select-none">
       <svg
         width="40"
         height="40"
@@ -15,7 +15,7 @@ export default function BrandMark({ variant = "light", showSubtext = true }) {
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
-        className="shrink-0"
+        className="shrink-0 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0"
       >
         {/* Outer Architectural Roofline (Heritage Silhouette) */}
         <path
@@ -65,7 +65,6 @@ export default function BrandMark({ variant = "light", showSubtext = true }) {
           strokeWidth="2.1"
         />
       </svg>
-
       {showSubtext && (
         <span className="flex flex-col leading-tight">
           <span
