@@ -1,11 +1,42 @@
 import { COMPANY_PROFILE } from "@/.github/data/projects";
 import InquiryForm from "@/components/InquiryForm";
+import DirectChannelsBar from "@/components/DirectChannelsBar";
+import ArchiveDossierBanner from "@/components/ArchiveDossierBanner";
 
 export default function ContactPage() {
     const { priorityWhatsApp, secondaryLines, email } = COMPANY_PROFILE.contacts;
     const waHref = `${priorityWhatsApp.href}?text=${encodeURIComponent(
         "Hello Yusfaith Aluminium, I would like to request a quote or site measurement."
     )}`;
+
+    const contactChannels = [
+        {
+            key: "call",
+            label: "Call Desk",
+            href: secondaryLines?.[0]?.telHref || `tel:${priorityWhatsApp.e164}`,
+            external: false,
+        },
+        {
+            key: "whatsapp",
+            label: "WhatsApp",
+            href: waHref,
+            external: true,
+        },
+        {
+            key: "email",
+            label: "Email",
+            href: `mailto:${email}?subject=${encodeURIComponent(
+                "Project Inquiry — Yusfaith Aluminium"
+            )}`,
+            external: false,
+        },
+        {
+            key: "website",
+            label: "Portal",
+            href: COMPANY_PROFILE.website,
+            external: true,
+        },
+    ];
 
     return (
         <div>
@@ -28,7 +59,7 @@ export default function ContactPage() {
             </section>
 
             {/* Contact Details + Structured Inquiry Grid */}
-            <section className="bg-alabaster py-16">
+            <section className="bg-alabaster py-16 border-b border-aluminium">
                 <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12">
                     {/* Left: Verified Direct Desk */}
                     <div className="lg:col-span-5 space-y-8">
@@ -91,20 +122,13 @@ export default function ContactPage() {
                         </div>
 
                         <div className="border-t border-aluminium pt-5">
-                            <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-2">
-                                Business Social Channels
+                            <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-3">
+                                Direct Channels
                             </p>
-                            <div className="flex flex-wrap gap-2">
-                                {COMPANY_PROFILE.socials.map((social) => (
-                                    <span
-                                        key={social.id}
-                                        aria-disabled="true"
-                                        className="text-xs px-2.5 py-1 border border-aluminium bg-surface text-slate-500 rounded-sm"
-                                    >
-                                        {social.label} • {social.status}
-                                    </span>
-                                ))}
-                            </div>
+                            <DirectChannelsBar
+                                variant="compact"
+                                channels={contactChannels}
+                            />
                         </div>
 
                         <div className="pt-1">
@@ -126,11 +150,18 @@ export default function ContactPage() {
                         </h2>
                         <p className="text-sm text-slate-600 mb-6">
                             Submit a BOQ/co-contracting brief, quote request, or client
-                            feedback. Until the form endpoint is connected, use the WhatsApp
-                            fallback button to prefill your details directly.
+                            feedback below. For fastest turnaround, you can also send your
+                            prefilled brief directly to our WhatsApp desk.
                         </p>
                         <InquiryForm />
                     </div>
+                </div>
+            </section>
+
+            {/* Procurement Verification Dossier */}
+            <section className="bg-surface py-12">
+                <div className="max-w-7xl mx-auto px-6">
+                    <ArchiveDossierBanner variant="compact" />
                 </div>
             </section>
         </div>
