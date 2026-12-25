@@ -4,6 +4,7 @@ import {
   PROJECT_STORIES,
   SYSTEMS_CATALOG,
 } from "@/.github/data/projects";
+import ArchiveDossierBanner from "@/components/ArchiveDossierBanner";
 
 const stories = Array.isArray(PROJECT_STORIES) ? PROJECT_STORIES : [];
 const partitionPlates = Array.isArray(PARTITION_GALLERY) ? PARTITION_GALLERY : [];
@@ -75,7 +76,7 @@ export default function ServicesPage() {
       {/* Project Gallery Plates */}
       <section className="bg-surface py-16 border-b border-aluminium">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-steel-accent mb-2">
                 Selected Works
@@ -85,12 +86,14 @@ export default function ServicesPage() {
               </h2>
             </div>
             <p className="text-xs text-slate-500">
-              Verified plates from{" "}
-              <code className="bg-concrete px-1.5 py-0.5 border border-aluminium rounded-sm">
-                public/images/projects/
-              </code>
+              Completed site installations across Nigeria
             </p>
           </div>
+
+          <div className="mb-10">
+            <ArchiveDossierBanner variant="compact" />
+          </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {stories.map((project, idx) => (
               <article

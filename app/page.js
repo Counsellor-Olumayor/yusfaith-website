@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Building2, FileCheck2, ShieldCheck } from "lucide-react";
 import { COMPANY_PROFILE, SYSTEMS_CATALOG } from "@/.github/data/projects";
 import ClientLogoWall from "@/components/ClientLogoWall";
+import ArchiveDossierBanner from "@/components/ArchiveDossierBanner";
 
 const partnerPillars = [
   {
@@ -81,22 +82,25 @@ export default function HomePage() {
 
       {/* Hairline-Ruled Specification Strip */}
       <section className="bg-concrete border-b border-aluminium">
-        <div className="max-w-7xl mx-auto px-6 py-6 grid grid-cols-2 lg:grid-cols-4 gap-6 divide-y sm:divide-y-0 sm:divide-x divide-aluminium">
+        <div className="max-w-7xl mx-auto px-6 py-8 md:py-10 grid grid-cols-2 lg:grid-cols-4 gap-6 divide-y sm:divide-y-0 sm:divide-x divide-aluminium">
           {COMPANY_PROFILE.metrics.map((metric, idx) => (
             <div
               key={metric.label}
               className={idx === 0 ? "pt-2 sm:pt-0 sm:pr-4" : "pt-4 sm:pt-0 sm:px-6"}
             >
-              <p className="text-[11px] uppercase tracking-wider text-slate-500 mb-1">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500 mb-1.5">
                 {metric.label}
               </p>
-              <p className="text-sm font-semibold text-slate-ink tabular-nums">
+              <p className="text-xl md:text-2xl font-bold tracking-tight text-slate-ink tabular-nums">
                 {metric.value}
               </p>
             </div>
           ))}
         </div>
       </section>
+
+      {/* Prominent 17-Page Dossier Showcase (Homepage Hero Variant) */}
+      <ArchiveDossierBanner variant="hero" />
 
       {/* B2B Partner Framing */}
       <section className="bg-surface py-14 border-b border-aluminium">

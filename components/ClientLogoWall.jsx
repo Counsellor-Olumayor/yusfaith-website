@@ -7,23 +7,30 @@ function ClientTile({ client }) {
     const [failed, setFailed] = useState(false);
 
     return (
-        <div className="h-20 border border-aluminium bg-surface rounded-sm px-4 flex items-center justify-center text-center transition-[border-color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-steel-accent hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-            {!failed ? (
-                <img
-                    src={client.logo}
-                    alt={`${client.name} logo`}
-                    loading="lazy"
-                    onError={() => setFailed(true)}
-                    className="max-h-10 w-auto object-contain grayscale contrast-125"
-                />
-            ) : (
-                <span className="text-xs font-semibold tracking-wide text-slate-ink">
-                    {client.name}
-                </span>
-            )}
+        <div className="group border border-aluminium bg-white rounded-sm p-4 flex flex-col items-center justify-between gap-3 min-h-[132px] transition-colors hover:border-steel-accent/50">
+            <div className="w-full h-16 flex items-center justify-center overflow-hidden px-2">
+                {!failed ? (
+                    <img
+                        src={client.logo}
+                        alt={`${client.name} official logo`}
+                        loading="lazy"
+                        onError={() => setFailed(true)}
+                        className="max-h-14 max-w-[168px] w-auto h-auto object-contain grayscale opacity-90 group-hover:grayscale-0 group-hover:opacity-100 transition-all"
+                    />
+                ) : (
+                    <span className="text-xs font-semibold tracking-wide text-slate-ink text-center">
+                        {client.name}
+                    </span>
+                )}
+            </div>
+
+            <p className="w-full pt-2.5 border-t border-aluminium/70 text-[11px] font-medium leading-snug text-slate-700 text-center line-clamp-2">
+                {client.name}
+            </p>
         </div>
     );
 }
+
 
 export default function ClientLogoWall() {
     return (

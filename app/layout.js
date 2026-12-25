@@ -1,6 +1,8 @@
 import { Plus_Jakarta_Sans } from "next/font/google";
 import Link from "next/link";
+import { MessageCircle } from "lucide-react";
 import BrandMark from "@/components/BrandMark";
+import DirectChannelsBar from "@/components/DirectChannelsBar";
 import { COMPANY_PROFILE } from "@/.github/data/projects";
 import "./globals.css";
 
@@ -34,6 +36,35 @@ export default function RootLayout({ children }) {
   const waQuoteHref = `${priorityWhatsApp.href}?text=${encodeURIComponent(
     "Hello Yusfaith Aluminium, I would like to request a quote or site measurement."
   )}`;
+
+  const footerChannels = [
+    {
+      key: "call",
+      label: "Call Desk",
+      href: secondaryLines?.[0]?.telHref || `tel:${priorityWhatsApp.e164}`,
+      external: false,
+    },
+    {
+      key: "whatsapp",
+      label: "WhatsApp",
+      href: waQuoteHref,
+      external: true,
+    },
+    {
+      key: "email",
+      label: "Email",
+      href: `mailto:${email}?subject=${encodeURIComponent(
+        "Project Inquiry — Yusfaith Aluminium"
+      )}`,
+      external: false,
+    },
+    {
+      key: "website",
+      label: "Portal",
+      href: COMPANY_PROFILE.website,
+      external: true,
+    },
+  ];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -70,7 +101,7 @@ export default function RootLayout({ children }) {
 
         {/* Header / Navigation */}
         <header className="sticky top-0 z-50 bg-surface/95 backdrop-blur border-b border-aluminium">
-          <div className="max-w-7xl mx-auto px-6 h-18 flex items-center justify-between">
+          <div className="max-w-7xl mx-auto px-6 h-18 flex items-center justify-between gap-4">
             <Link href="/">
               <BrandMark variant="light" />
             </Link>
@@ -92,9 +123,10 @@ export default function RootLayout({ children }) {
               href={waQuoteHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center px-4 py-2 text-xs font-semibold uppercase tracking-wider bg-steel-accent text-white rounded-sm hover:bg-steel-hover transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold uppercase tracking-wider bg-steel-accent text-white rounded-sm hover:bg-steel-hover transition-colors shrink-0"
             >
-              Request Quote
+              <MessageCircle className="h-3.5 w-3.5" />
+              <span>Request Quote</span>
             </a>
           </div>
         </header>
@@ -109,11 +141,15 @@ export default function RootLayout({ children }) {
               <div className="mb-4">
                 <BrandMark variant="dark" />
               </div>
-              <p className="text-sm leading-relaxed text-slate-300">
+              <p className="text-sm leading-relaxed text-slate-300 mb-5">
                 Architectural aluminium fabrication, structural glazing, and
                 building finishing systems engineered for durability across
                 Lagos, Ogun, Oyo, Osun, Lokoja, and nationwide.
               </p>
+              <DirectChannelsBar
+                variant="compact"
+                channels={footerChannels}
+              />
             </div>
             <div>
               <p className="text-xs font-semibold text-white uppercase tracking-wider mb-3">
@@ -184,6 +220,16 @@ export default function RootLayout({ children }) {
                   <Link href="/contact" className="hover:text-white transition-colors">
                     Contact & Quote
                   </Link>
+                </li>
+                <li className="pt-2 border-t border-slate-800/80">
+                  <a
+                    href="/docs/yusfaith-completion-letters-redacted.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-white transition-colors"
+                  >
+                    17-Page Credentials Archive (PDF)
+                  </a>
                 </li>
               </ul>
             </div>
