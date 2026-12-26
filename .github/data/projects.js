@@ -290,6 +290,25 @@ export const CREDENTIAL_LETTERS = [
 
 export const PROJECT_STORIES = [
   {
+    slug: "palmgrove-estate-mini-estate-full-2024",
+    systemCode: "SYS-01",
+    track: "Windows, Doors & Glazing",
+    title: "Residential Mini Estate",
+    section: "residential-gallery",
+    category: "Residential",
+    client: "Private Residential Client",
+    location: "Palmgrove Estate, Ilupeju, Lagos",
+    year: "2024",
+    image: "/images/projects/palmgrove-estate-mini-estate-full-2024.jpg",
+    alt: "Full-angle view of Residential Mini Estate in Palmgrove Estate, Ilupeju, Lagos with aluminium windows, doors, burglary proof, handrails, and toilet frame cubicles",
+    summary: "Supply and installation of aluminium windows, doors, aluminium burglary proof, handrails, and toilet frame cubicles.",
+    tags: [
+      "Aluminium windows & doors",
+      "Aluminium burglary proof",
+      "Handrails & toilet cubicles",
+    ],
+  },
+  {
     slug: "modern-villa-curtain-glazing-lagos",
     systemCode: "SYS-02",
     track: "Facades & Curtain Walls",
@@ -930,7 +949,7 @@ export const PROJECT_STORIES = [
     category: "Industrial & Energy",
     client: "Energy Facility Client",
     location: "Lekki Phase 1, Lagos",
-    year: "2016",
+    year: "2013",
     image: "/images/projects/lagos-residential-duplex-archive-02-cream-facade.jpg",
     alt: "Administrative office block at gas plant along Lokoja-Ajaokuta Road Kogi State",
     summary:
