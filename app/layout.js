@@ -99,13 +99,14 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
 
-        {/* Header / Navigation */}
         <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
-          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
-            {/* Keep your existing BrandMark / logo link here */}
-            {/* ... */}
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:px-6 lg:px-8">
+            {/* BrandMark: logo + company name + RC number */}
+            <Link href="/" className="min-w-0 shrink">
+              <BrandMark />
+            </Link>
 
-            {/* Desktop nav (unchanged) */}
+            {/* Desktop navigation (unchanged) */}
             <nav className="hidden items-center gap-6 text-sm font-medium text-slate-700 md:flex">
               <Link href="/" className="hover:text-blue-700">Home</Link>
               <Link href="/about" className="hover:text-blue-700">About</Link>
@@ -113,10 +114,16 @@ export default function RootLayout({ children }) {
               <Link href="/contact" className="hover:text-blue-700">Contact</Link>
             </nav>
 
-
+            {/* Request Quote button */}
+            <Link
+              href="/contact"
+              className="shrink-0 whitespace-nowrap rounded-md bg-blue-700 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-800 sm:px-4 sm:text-sm"
+            >
+              Request Quote
+            </Link>
           </div>
 
-          {/* Mobile-only nav strip */}
+          {/* Mobile-only navigation strip */}
           <nav
             aria-label="Mobile navigation"
             className="flex items-center justify-around border-t border-slate-100 bg-slate-50 px-2 py-2 text-xs font-medium text-slate-700 md:hidden"
