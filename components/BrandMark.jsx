@@ -7,7 +7,7 @@ export default function BrandMark({ variant = "light", showSubtext = true }) {
   const subColor = isDark ? "text-slate-400" : "text-slate-600";
 
   return (
-    <span className="group inline-flex items-center gap-3.5 select-none">
+    <span className="group inline-flex min-w-0 items-center gap-2 sm:gap-3.5 select-none">
       <svg
         width="40"
         height="40"
@@ -15,7 +15,7 @@ export default function BrandMark({ variant = "light", showSubtext = true }) {
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
-        className="shrink-0 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0"
+        className="h-8 w-8 shrink-0 sm:h-10 sm:w-10 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0"
       >
         {/* Outer Architectural Roofline (Heritage Silhouette) */}
         <path
@@ -66,14 +66,14 @@ export default function BrandMark({ variant = "light", showSubtext = true }) {
         />
       </svg>
       {showSubtext && (
-        <span className="flex flex-col leading-tight">
+        <span className="flex min-w-0 flex-col leading-tight">
           <span
-            className={`text-sm sm:text-base font-bold tracking-tight uppercase ${titleColor}`}
+            className={`text-[13px] sm:text-base font-bold tracking-tight uppercase leading-tight whitespace-nowrap ${titleColor}`}
           >
             Yusfaith Aluminium
           </span>
           <span
-            className={`text-[11px] tracking-wider uppercase tabular-nums ${subColor}`}
+            className={`text-[9px] sm:text-[11px] tracking-wide sm:tracking-wider uppercase tabular-nums leading-tight ${subColor}`}
           >
             RC: 890749 • Ilupeju, Lagos
           </span>
