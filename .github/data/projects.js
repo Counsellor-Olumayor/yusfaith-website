@@ -290,6 +290,367 @@ export const CREDENTIAL_LETTERS = [
 
 export const PROJECT_STORIES = [
   {
+    "slug": "mosquito-screen-pleated-folding-door-sample",
+    "systemCode": "SYS-06",
+    "track": "Insect Screening Systems",
+    "title": "Pleated (Plissé) Folding Screen Door",
+    "section": "residential-gallery",
+    "category": "Residential",
+    "client": "Yusfaith System Sample",
+    "location": "Ilupeju, Lagos",
+    "year": "2026",
+    "image": "/images/projects/mosquito-screen-pleated-folding-door-sample.jpg",
+    "alt": "Matte-black pleated folding insect screen door spanning a wide balcony opening",
+    "summary": "Sleek pleated folding screen door with crisp accordion mesh and a low-profile bottom track for wide balcony and patio openings.",
+    "tags": [
+      "Pleated screen door",
+      "Low-profile track",
+      "Wide openings"
+    ]
+  },
+  {
+    "slug": "mosquito-screen-retractable-roller-window-sample",
+    "systemCode": "SYS-06",
+    "track": "Insect Screening Systems",
+    "title": "Retractable Roller Mosquito Net",
+    "section": "residential-gallery",
+    "category": "Residential",
+    "client": "Yusfaith System Sample",
+    "location": "Ilupeju, Lagos",
+    "year": "2026",
+    "image": "/images/projects/mosquito-screen-retractable-roller-window-sample.jpg",
+    "alt": "Minimalist retractable roller mosquito net built into a modern aluminium window frame",
+    "summary": "Slim cassette retractable roller insect screen with smooth side guide channels that disappears neatly when not in use.",
+    "tags": [
+      "Retractable roller",
+      "Slim cassette",
+      "Modern windows"
+    ]
+  },
+  {
+    "slug": "mosquito-screen-hinged-security-door-sample",
+    "systemCode": "SYS-06",
+    "track": "Insect Screening Systems",
+    "title": "Hinged Security Mesh Door",
+    "section": "residential-gallery",
+    "category": "Residential",
+    "client": "Yusfaith System Sample",
+    "location": "Ilupeju, Lagos",
+    "year": "2026",
+    "image": "/images/projects/mosquito-screen-hinged-security-door-sample.jpg",
+    "alt": "Heavy-duty hinged aluminium-frame security mesh door with lever handle",
+    "summary": "Heavy-duty hinged aluminium screen door with stainless-steel hinges and architectural lever handle for secure residential entrances.",
+    "tags": [
+      "Hinged screen door",
+      "Heavy-duty frame",
+      "Entryway protection"
+    ]
+  },
+  {
+    "slug": "mosquito-screen-sliding-window-frame-sample",
+    "systemCode": "SYS-06",
+    "track": "Insect Screening Systems",
+    "title": "Sliding Aluminium Window Insect Screen",
+    "section": "residential-gallery",
+    "category": "Residential",
+    "client": "Yusfaith System Sample",
+    "location": "Ilupeju, Lagos",
+    "year": "2026",
+    "image": "/images/projects/mosquito-screen-sliding-window-frame-sample.jpg",
+    "alt": "Contemporary sliding aluminium window fitted with a smooth-gliding custom insect screen panel",
+    "summary": "Custom color-matched sliding insect screen engineered to glide smoothly along existing aluminium window tracks.",
+    "tags": [
+      "Sliding screen",
+      "Color-matched frame",
+      "Smooth glide"
+    ]
+  },
+  {
+    "slug": "mosquito-screen-casement-hinged-window-sample",
+    "systemCode": "SYS-06",
+    "track": "Insect Screening Systems",
+    "title": "Hinged Casement Window Insect Screen",
+    "section": "residential-gallery",
+    "category": "Residential",
+    "client": "Yusfaith System Sample",
+    "location": "Ilupeju, Lagos",
+    "year": "2026",
+    "image": "/images/projects/mosquito-screen-casement-hinged-window-sample.jpg",
+    "alt": "Inward-opening hinged casement window insect screen with weather-sealed framing",
+    "summary": "Weather-sealed hinged casement window screen opening smoothly inward for effortless cleaning and unobstructed daylight.",
+    "tags": [
+      "Casement screen",
+      "Weather-sealed",
+      "Easy cleaning"
+    ]
+  },
+  {
+    "slug": "mosquito-screen-magnetic-detachable-window-sample",
+    "systemCode": "SYS-06",
+    "track": "Insect Screening Systems",
+    "title": "Magnetic Detachable Insect Screen",
+    "section": "residential-gallery",
+    "category": "Residential",
+    "client": "Yusfaith System Sample",
+    "location": "Ilupeju, Lagos",
+    "year": "2026",
+    "image": "/images/projects/mosquito-screen-magnetic-detachable-window-sample.jpg",
+    "alt": "Neat magnetic detachable insect screen framed around a bedroom window",
+    "summary": "Removable magnetic strip insect screen offering a clean, drill-free seal that detaches quickly for washing.",
+    "tags": [
+      "Magnetic seal",
+      "Detachable",
+      "Low maintenance"
+    ]
+  },
+  {
+    "slug": "mosquito-screen-top-hung-vent-screen-sample",
+    "systemCode": "SYS-06",
+    "track": "Insect Screening Systems",
+    "title": "Top-Hung & Vent Window Insect Screen",
+    "section": "residential-gallery",
+    "category": "Residential",
+    "client": "Yusfaith System Sample",
+    "location": "Ilupeju, Lagos",
+    "year": "2026",
+    "image": "/images/projects/mosquito-screen-top-hung-vent-screen-sample.jpg",
+    "alt": "Compact flush-mounted aluminium insect screen on a modern top-hung vent window",
+    "summary": "Compact, flush-mounted aluminium insect screen tailored for bathroom, kitchen, and top-hung ventilation windows.",
+    "tags": [
+      "Vent screen",
+      "Flush mount",
+      "Moisture resistant"
+    ]
+  },
+  {
+    "slug": "mosquito-screen-stainless-steel-pet-mesh-sample",
+    "systemCode": "SYS-06",
+    "track": "Insect Screening Systems",
+    "title": "Stainless-Steel Pet-Resistant Security Mesh",
+    "section": "residential-gallery",
+    "category": "Residential",
+    "client": "Yusfaith System Sample",
+    "location": "Ilupeju, Lagos",
+    "year": "2026",
+    "image": "/images/projects/mosquito-screen-stainless-steel-pet-mesh-sample.jpg",
+    "alt": "Close-up of heavy-duty black stainless-steel pet-resistant security mesh inside an extruded aluminium frame",
+    "summary": "High-tensile black stainless-steel mesh tensioned tautly inside thick extruded aluminium frames for extra strength and pet resistance.",
+    "tags": [
+      "Stainless-steel mesh",
+      "Pet-resistant",
+      "High security"
+    ]
+  },
+  {
+    "slug": "mosquito-screen-fiberglass-mesh-closeup-sample",
+    "systemCode": "SYS-06",
+    "track": "Insect Screening Systems",
+    "title": "Heavy-Duty Fiberglass Insect Mesh",
+    "section": "residential-gallery",
+    "category": "Residential",
+    "client": "Yusfaith System Sample",
+    "location": "Ilupeju, Lagos",
+    "year": "2026",
+    "image": "/images/projects/mosquito-screen-fiberglass-mesh-closeup-sample.jpg",
+    "alt": "Macro view of ultra-fine charcoal fiberglass insect mesh in natural daylight",
+    "summary": "Ultra-fine charcoal fiberglass weave delivering high outward visibility, maximum ventilation, and durable tear resistance.",
+    "tags": [
+      "Fiberglass mesh",
+      "High visibility",
+      "Fine weave"
+    ]
+  },
+  {
+    "slug": "mosquito-screen-powder-coated-corner-joint-sample",
+    "systemCode": "SYS-06",
+    "track": "Insect Screening Systems",
+    "title": "Powder-Coated Aluminium Corner & Frame Detail",
+    "section": "residential-gallery",
+    "category": "Residential",
+    "client": "Yusfaith System Sample",
+    "location": "Ilupeju, Lagos",
+    "year": "2026",
+    "image": "/images/projects/mosquito-screen-powder-coated-corner-joint-sample.jpg",
+    "alt": "Close-up of mitered 45-degree powder-coated aluminium screen corner joint",
+    "summary": "Precision mitered 45-degree powder-coated aluminium corner joinery with seamless spline channel finishing.",
+    "tags": [
+      "Powder-coated finish",
+      "45° mitered joint",
+      "Craftsmanship"
+    ]
+  },
+  {
+    "slug": "mosquito-net-installation-01",
+    "systemCode": "SYS-06",
+    "track": "Insect Screening Systems",
+    "title": "Mosquito Net Installation #01",
+    "section": "residential-gallery",
+    "category": "Residential",
+    "client": "Private Residential Client",
+    "location": "Lagos",
+    "year": "2026",
+    "image": "/images/projects/mosquito-net-installation-01.jpg",
+    "alt": "Custom aluminium mosquito net installation 01 by Yusfaith Aluminium",
+    "summary": "Custom-fitted aluminium-framed insect screen installation delivering clean airflow and full mosquito protection.",
+    "tags": [
+      "Insect screening",
+      "Aluminium frame",
+      "Custom installation"
+    ]
+  },
+  {
+    "slug": "mosquito-net-installation-02",
+    "systemCode": "SYS-06",
+    "track": "Insect Screening Systems",
+    "title": "Mosquito Net Installation #02",
+    "section": "residential-gallery",
+    "category": "Residential",
+    "client": "Private Residential Client",
+    "location": "Lagos",
+    "year": "2026",
+    "image": "/images/projects/mosquito-net-installation-02.jpg",
+    "alt": "Custom aluminium mosquito net installation 02 by Yusfaith Aluminium",
+    "summary": "Custom-fitted aluminium-framed insect screen installation delivering clean airflow and full mosquito protection.",
+    "tags": [
+      "Insect screening",
+      "Aluminium frame",
+      "Custom installation"
+    ]
+  },
+  {
+    "slug": "mosquito-net-installation-03",
+    "systemCode": "SYS-06",
+    "track": "Insect Screening Systems",
+    "title": "Mosquito Net Installation #03",
+    "section": "residential-gallery",
+    "category": "Residential",
+    "client": "Private Residential Client",
+    "location": "Lagos",
+    "year": "2026",
+    "image": "/images/projects/mosquito-net-installation-03.jpg",
+    "alt": "Custom aluminium mosquito net installation 03 by Yusfaith Aluminium",
+    "summary": "Custom-fitted aluminium-framed insect screen installation delivering clean airflow and full mosquito protection.",
+    "tags": [
+      "Insect screening",
+      "Aluminium frame",
+      "Custom installation"
+    ]
+  },
+  {
+    "slug": "mosquito-net-installation-04",
+    "systemCode": "SYS-06",
+    "track": "Insect Screening Systems",
+    "title": "Mosquito Net Installation #04",
+    "section": "residential-gallery",
+    "category": "Residential",
+    "client": "Private Residential Client",
+    "location": "Lagos",
+    "year": "2026",
+    "image": "/images/projects/mosquito-net-installation-04.jpg",
+    "alt": "Custom aluminium mosquito net installation 04 by Yusfaith Aluminium",
+    "summary": "Custom-fitted aluminium-framed insect screen installation delivering clean airflow and full mosquito protection.",
+    "tags": [
+      "Insect screening",
+      "Aluminium frame",
+      "Custom installation"
+    ]
+  },
+  {
+    "slug": "mosquito-net-installation-05",
+    "systemCode": "SYS-06",
+    "track": "Insect Screening Systems",
+    "title": "Mosquito Net Installation #05",
+    "section": "residential-gallery",
+    "category": "Residential",
+    "client": "Private Residential Client",
+    "location": "Lagos",
+    "year": "2026",
+    "image": "/images/projects/mosquito-net-installation-05.jpg",
+    "alt": "Custom aluminium mosquito net installation 05 by Yusfaith Aluminium",
+    "summary": "Custom-fitted aluminium-framed insect screen installation delivering clean airflow and full mosquito protection.",
+    "tags": [
+      "Insect screening",
+      "Aluminium frame",
+      "Custom installation"
+    ]
+  },
+  {
+    "slug": "mosquito-net-installation-06",
+    "systemCode": "SYS-06",
+    "track": "Insect Screening Systems",
+    "title": "Mosquito Net Installation #06",
+    "section": "residential-gallery",
+    "category": "Residential",
+    "client": "Private Residential Client",
+    "location": "Lagos",
+    "year": "2026",
+    "image": "/images/projects/mosquito-net-installation-06.jpg",
+    "alt": "Custom aluminium mosquito net installation 06 by Yusfaith Aluminium",
+    "summary": "Custom-fitted aluminium-framed insect screen installation delivering clean airflow and full mosquito protection.",
+    "tags": [
+      "Insect screening",
+      "Aluminium frame",
+      "Custom installation"
+    ]
+  },
+  {
+    "slug": "mosquito-net-installation-07",
+    "systemCode": "SYS-06",
+    "track": "Insect Screening Systems",
+    "title": "Mosquito Net Installation #07",
+    "section": "residential-gallery",
+    "category": "Residential",
+    "client": "Private Residential Client",
+    "location": "Lagos",
+    "year": "2026",
+    "image": "/images/projects/mosquito-net-installation-07.jpg",
+    "alt": "Custom aluminium mosquito net installation 07 by Yusfaith Aluminium",
+    "summary": "Custom-fitted aluminium-framed insect screen installation delivering clean airflow and full mosquito protection.",
+    "tags": [
+      "Insect screening",
+      "Aluminium frame",
+      "Custom installation"
+    ]
+  },
+  {
+    "slug": "mosquito-net-installation-08",
+    "systemCode": "SYS-06",
+    "track": "Insect Screening Systems",
+    "title": "Mosquito Net Installation #08",
+    "section": "residential-gallery",
+    "category": "Residential",
+    "client": "Private Residential Client",
+    "location": "Lagos",
+    "year": "2026",
+    "image": "/images/projects/mosquito-net-installation-08.jpg",
+    "alt": "Custom aluminium mosquito net installation 08 by Yusfaith Aluminium",
+    "summary": "Custom-fitted aluminium-framed insect screen installation delivering clean airflow and full mosquito protection.",
+    "tags": [
+      "Insect screening",
+      "Aluminium frame",
+      "Custom installation"
+    ]
+  },
+  {
+    "slug": "mosquito-net-installation-09",
+    "systemCode": "SYS-06",
+    "track": "Insect Screening Systems",
+    "title": "Mosquito Net Installation #09",
+    "section": "residential-gallery",
+    "category": "Residential",
+    "client": "Private Residential Client",
+    "location": "Lagos",
+    "year": "2026",
+    "image": "/images/projects/mosquito-net-installation-09.jpg",
+    "alt": "Custom aluminium mosquito net installation 09 by Yusfaith Aluminium",
+    "summary": "Custom-fitted aluminium-framed insect screen installation delivering clean airflow and full mosquito protection.",
+    "tags": [
+      "Insect screening",
+      "Aluminium frame",
+      "Custom installation"
+    ]
+  },
+  {
     slug: "palmgrove-estate-mini-estate-full-2024",
     systemCode: "SYS-01",
     track: "Windows, Doors & Glazing",
