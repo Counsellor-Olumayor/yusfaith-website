@@ -660,7 +660,7 @@ export const PROJECT_STORIES = [
     section: "featured-grid",
     category: "Residential",
     client: "Private Residential Client",
-    location: "Costain, Lagos",
+    location: "Palmgrove, Lagos",
     year: "2023",
     image: "/images/projects/lagos-balcony-balustrade-2026-01-glass.jpg",
     alt: "Frameless balcony glass balustrade at Palmgrove Estate Ilupeju",
