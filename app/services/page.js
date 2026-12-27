@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ProjectGallery from "@/components/ProjectGallery";
 import ArchiveDossierBanner from "@/components/ArchiveDossierBanner";
 import {
   BLIND_STYLE_ILLUSTRATIONS,
@@ -190,47 +191,7 @@ export default function ServicesPage() {
         ))}
       </nav>
 
-      <div className="space-y-14">
-        {trackGroups.map(({ track, anchor, items }) => (
-          <section
-            key={anchor}
-            id={anchor}
-            aria-labelledby={`${anchor}-heading`}
-            className="scroll-mt-20 space-y-5"
-          >
-            <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-200 pb-2">
-              <h2
-                id={`${anchor}-heading`}
-                className="text-2xl font-bold text-slate-900"
-              >
-                {track}
-              </h2>
-              <span className="text-xs font-medium text-slate-500">
-                {items.length} {items.length === 1 ? "record" : "records"}
-              </span>
-            </div>
-
-            {items.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-sm text-slate-600">
-                No records staged under this track yet. Add an entry with{" "}
-                <code className="rounded bg-slate-200 px-1 py-0.5 text-xs">
-                  track: &quot;{track}&quot;
-                </code>{" "}
-                in <code className="text-xs">.github/data/projects.js</code>.
-              </div>
-            ) : (
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {items.map((project) => (
-                  <ProjectCard
-                    key={`${anchor}-${project.slug}-${project.image || "pending"}`}
-                    project={project}
-                  />
-                ))}
-              </div>
-            )}
-          </section>
-        ))}
-      </div>
+      <ProjectGallery projects={PROJECT_STORIES} />
 
       {Array.isArray(PARTITION_GALLERY) && PARTITION_GALLERY.length > 0 && (
         <section className="space-y-4 border-t border-slate-200 pt-8">
